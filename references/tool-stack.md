@@ -16,9 +16,19 @@
 
 | 步 | 对应五步流程 | 工具 | 拿到什么 |
 |---|---|---|---|
-| 1 找词 | 第 1 步 采集 | **Keyword Tool**（keywordtool.net，免注册，每次最多 10,000 联想词）+ **AnswerThePublic**（每天 3 次，问题词轮盘）+ **AlsoAsked**（PAA 分支树，看子话题归属） | 大名单 |
-| 2 标数 | 第 2 步 指标过滤 | **Google Keyword Planner**（免费，要 Google Ads 账号不用投广告；无投放时量级显示 1K–10K 区间，够分大中小词；**种子可用竞对域名**挖不含种子词的相关词）备选：**Keywords Everywhere 的 Google Keyword Tool**（每天 500 次免账号，带量级+CPC+竞争） | 量级、CPC |
+| 1 找词 | 第 1 步 采集 | **Google 联想词直接采集**（搜索框输入种子读下拉，实测可靠；keywordtool.net 已改版，旧搜索 URL 实测 404，不再依赖）+ **AnswerThePublic**（每天 3 次，问题词轮盘）+ **AlsoAsked**（PAA 分支树，看子话题归属） | 大名单 |
+| 2 标数 | 第 2 步 指标过滤 | **Google Keyword Planner**（免费，**需 Google Ads 账号登录**，不用投广告；无投放时量级显示 1K–10K 区间，够分大中小词；**种子可用竞对域名**挖不含种子词的相关词）备选：**Keywords Everywhere 的 Google Keyword Tool**（每天 500 次免账号，带量级+CPC+竞争） | 量级、CPC |
 | 3 定夺 | 第 3 步意图 + 第 5 步排序 | **Ahrefs 免费 SERP Checker**（查 TP：top 3 页预估流量 vs 单词量，TP ≪ 量 = 零点击词）+ **Ahrefs Keyword Difficulty Checker**（免费，KD 分 + 前 10 外链拆解，一次一词，只查终选词）+ **Google Search Console**（真实点击/排名；重点挖排名 11–20 且开 "Main positions only"，按点击量差异找下降词，对比用同比周期）+ 真浏览器读 SERP（3C 意图判据） | 做不做、先做谁 |
+
+**Ahrefs 免费工具实测口径（2026-12）**：Keyword Generator 只返回 20 条、量级为档位（>1000/>100）、KD 为 Easy/Medium 标签；且**在浏览器自动化环境（如 ego-browser）下结果区不渲染（反自动化），必须人工浏览器操作**。人工操作不现实时：量级用 Keyword Planner 档位、竞争密度改用 KGR（intitle 结果数，见 metrics-and-intent.md）。
+
+## 浏览器风控节奏（实测教训）
+
+连续多次 Google 搜索（约 10 次以内）即触发 /sorry/ 人机验证，流程中断。规矩：
+
+1. 每次 SERP 读取之间等待 **8–10 秒**；单次任务的 SERP 搜索控制在 **5 组以内**，多余的词留给下个任务
+2. 触发 /sorry/ 后**立即停止自动重试**（重试加重风控）——把浏览器 handoff 给用户解验证，用户交还控制权后继续
+3. 需要登录的工具（Keyword Planner/Ahrefs）同样走 handoff：报清"要做什么、为什么"，等用户操作完接管浏览器继续
 
 辅助：**Google Trends**（季节性与趋势方向，看 rising queries）、**Keyword Surfer**（Chrome 插件，SERP 内直接显示量级）。
 
